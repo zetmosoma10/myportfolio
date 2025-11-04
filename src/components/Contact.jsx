@@ -4,6 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "motion/react";
 import { BsTwitterX } from "react-icons/bs";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
+import toast from "react-hot-toast";
+import emailjs from "emailjs-com";
 
 // ✅ Zod validation schema
 const contactSchema = z.object({
@@ -12,19 +14,28 @@ const contactSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters long"),
 });
 
+const service_id = import.meta.env.VITE_SERVICE_ID;
+const public_id = import.meta.env.VITE_PUBLIC_ID;
+const template_id = import.meta.env.VITE_TEMPLATE_ID;
+
 const Contact = () => {
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(contactSchema),
   });
 
   const onSubmit = async (data) => {
-    console.log(data);
-    reset();
+    try {
+      emailjs.send(service_id, template_id, data, public_id);
+      reset();
+      toast.success("Message sent successfully.");
+    } catch (error) {
+      toast.error(error.message);
+    }
   };
 
   return (
@@ -139,16 +150,6 @@ const Contact = () => {
           >
             {isSubmitting ? "Sending..." : "Send Message"}
           </motion.button>
-
-          {isSubmitSuccessful && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-green-400 text-center mt-2"
-            >
-              ✅ Message sent successfully!
-            </motion.p>
-          )}
         </motion.form>
       </div>
     </section>

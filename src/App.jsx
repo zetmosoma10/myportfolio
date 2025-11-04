@@ -5,10 +5,12 @@ import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
     <main className="min-h-screen bg-dark">
+      <Toaster />
       <Navbar />
       <Hero />
       <About />
