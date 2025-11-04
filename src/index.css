@@ -4,10 +4,20 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 .font-heading {
   font-family: "Space Grotesk", "sans-serif";
 }
 
 .font-sans {
   font-family: "DM Sans", "sans-serif";
+}
+
+@layer base {
+  .input {
+    @apply w-full font-sans p-3 rounded-lg bg-[#0e1627] border border-indigo-900 text-gray-200 focus:outline-none focus:border-indigo-500 transition;
+  }
 }

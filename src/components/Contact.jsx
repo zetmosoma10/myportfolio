@@ -1,70 +1,155 @@
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { motion } from "motion/react";
 import { BsTwitterX } from "react-icons/bs";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
 
+// ✅ Zod validation schema
+const contactSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  message: z.string().min(10, "Message must be at least 10 characters long"),
+});
+
 const Contact = () => {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = useForm({
+    resolver: zodResolver(contactSchema),
+  });
+
+  const onSubmit = async (data) => {
+    console.log(data);
+    reset();
+  };
+
   return (
     <section
       id="contact"
       className="min-h-screen flex flex-col items-center justify-center px-6 py-20 bg-gradient-to-b from-[#0b1120] via-[#0a0f1a] to-[#05080f]"
     >
-      <div className="w-full max-w-4xl space-y-6 text-center">
+      <div className="max-w-4xl w-full text-center space-y-10">
         {/* Heading */}
-        <h2 className="text-4xl font-bold text-transparent md:text-5xl font-heading bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400">
+        <motion.h2
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400"
+        >
           Get In Touch
-        </h2>
+        </motion.h2>
 
         {/* Subtext */}
-        <p className="max-w-xl mx-auto font-sans text-gray-400">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-gray-400 max-w-xl mx-auto"
+        >
           Whether you want to talk about web development, collaborate on a
           project, or just say hi — my inbox is always open.
-        </p>
+        </motion.p>
 
         {/* Social Links */}
-        <div className="flex justify-center gap-6 mt-6 text-gray-400">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="flex justify-center gap-6 mt-6"
+        >
           <a
             href="https://github.com/"
             target="_blank"
-            className="hover:text-white hover:drop-shadow-[0_0_6px_#6b9dfc] hover:scale-105 transition"
+            className="text-gray-400 hover:text-white hover:scale-110 transition"
           >
             <FiGithub size={28} />
           </a>
           <a
             href="https://linkedin.com/"
             target="_blank"
-            className="hover:text-[#0A66C2] hover:drop-shadow-[0_0_6px_#0A66C2] hover:scale-105 transition"
+            className="text-gray-400 hover:text-[#0A66C2] hover:scale-110 transition"
           >
             <FiLinkedin size={28} />
           </a>
           <a
             href="https://twitter.com/"
             target="_blank"
-            className="hover:text-[#1DA1F2] hover:drop-shadow-[0_0_6px_#1DA1F2] hover:scale-105 transition"
+            className="text-gray-400 hover:text-[#1DA1F2] hover:scale-110 transition"
           >
             <BsTwitterX size={28} />
           </a>
-        </div>
+        </motion.div>
 
-        {/* Contact Form */}
-        <form className="grid w-full max-w-xl gap-5 mx-auto mt-10">
-          <input
-            type="text"
-            placeholder="Your Name"
-            className="p-3 rounded-lg font-sans bg-[#0e1627] border border-indigo-900 text-gray-200 focus:outline-none focus:border-indigo-500 transition"
-          />
-          <input
-            type="email"
-            placeholder="Your Email"
-            className="p-3 rounded-lg font-sans bg-[#0e1627] border border-indigo-900 text-gray-200 focus:outline-none focus:border-indigo-500 transition"
-          />
-          <textarea
-            placeholder="Your Message"
-            rows={5}
-            className="p-3 rounded-lg font-sans bg-[#0e1627] border border-indigo-900 text-gray-200 focus:outline-none focus:border-indigo-500 transition"
-          ></textarea>
-          <button className="px-6 py-3 font-sans font-semibold text-white transition rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400">
-            Send Message
-          </button>
-        </form>
+        {/* ✅ Contact Form with React Hook Form */}
+        <motion.form
+          onSubmit={handleSubmit(onSubmit)}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-10 grid gap-5 max-w-xl mx-auto w-full text-left"
+        >
+          <div>
+            <input
+              {...register("name")}
+              placeholder="Your Name"
+              className="input"
+            />
+            {errors.name && (
+              <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              {...register("email")}
+              placeholder="Your Email"
+              className="input"
+            />
+            {errors.email && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.email.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <textarea
+              {...register("message")}
+              placeholder="Your Message"
+              rows={5}
+              className="input"
+            />
+            {errors.message && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.message.message}
+              </p>
+            )}
+          </div>
+
+          <motion.button
+            type="submit"
+            disabled={isSubmitting}
+            className={`px-6 py-3 font-semibold text-white rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 transition ${
+              isSubmitting ? "opacity-70 cursor-not-allowed" : ""
+            }`}
+          >
+            {isSubmitting ? "Sending..." : "Send Message"}
+          </motion.button>
+
+          {isSubmitSuccessful && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-green-400 text-center mt-2"
+            >
+              ✅ Message sent successfully!
+            </motion.p>
+          )}
+        </motion.form>
       </div>
     </section>
   );
