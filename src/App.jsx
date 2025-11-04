@@ -1,7 +1,9 @@
+import About from "./components/About";
+
 function App() {
   return (
-    <main>
-      <h1>TailwindCSS</h1>
+    <main className="min-h-screen bg-dark">
+      <About />
     </main>
   );
 }
