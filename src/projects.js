@@ -1,32 +1,53 @@
 export const projects = [
   {
-    title: "Invoice App",
+    title: "Apartly",
     description:
-      "A full-stack invoice management application with real-time email notifications, PDF generation, and invoice status tracking.",
+      "A modern apartment management platform where landlords can list properties and tenants can explore available apartments with ease. Includes role-based access and an admin dashboard",
     image:
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
-    tech: ["React", "Node.js", "Express", "MongoDB", "TailwindCSS"],
-    github: "https://github.com/yourusername/invoice-app",
-    live: "https://invoice-app.example.com",
+      "https://images.unsplash.com/photo-1607083206968-13611e5b3bb7?auto=format&fit=crop&w=800&q=60",
+    frontend: [
+      "React",
+      "Typescript",
+      "TailwindCSS",
+      "daisyUI",
+      "Leaflet",
+      "React-query",
+      "Zustand",
+    ],
+    backend: ["Node.js", "Express", "Typescript", "MongoDB"],
+    tools: ["JWT Authentication", "RESTful API", "Cloudinary"],
+    demo: "https://apartly.netlify.app/",
+    code: "https://github.com/zetmosoma10/apartly-client",
   },
   {
-    title: "E-commerce Store",
+    title: "Task Manager Dashboard",
     description:
-      "A multi-page online store with product listing, cart, checkout, and admin dashboard for managing orders and products.",
+      "A productivity app inspired by Kanban boards. Users can create boards, add tasks, and track progress visually with customizable columns and task statuses",
     image:
-      "https://images.unsplash.com/photo-1515169067865-5387ec356754?auto=format&fit=crop&w=800&q=80",
-    tech: ["React", "Node.js", "Express", "MongoDB", "TailwindCSS"],
-    github: "https://github.com/yourusername/ecommerce-store",
-    live: "https://store.example.com",
+      "https://images.unsplash.com/photo-1603354350317-6f7aaa5911c5?auto=format&fit=crop&w=800&q=60",
+    frontend: [
+      "React",
+      "Typescript",
+      "TailwindCSS",
+      "Zustand",
+      "Framer-motion",
+      "Swiper",
+    ],
+    backend: ["Node.js", "Express", "Typescript", "MongoDB"],
+    tools: ["JWT Authentication", "RESTful API"],
+    demo: "https://kanbantask-client.netlify.app/",
+    code: "https://github.com/zetmosoma10/kanbantask-client",
   },
   {
-    title: "Task Manager",
+    title: "Invoice Management App",
     description:
-      "A productivity app to create boards, columns, and tasks with subtasks, including drag-and-drop functionality.",
+      "A full-stack invoice management system that allows users to create, update, and track invoices. It includes real-time email notifications, status management (draft, pending, paid), and PDF generation.",
     image:
-      "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
-    tech: ["React", "Node.js", "Express", "MongoDB", "TailwindCSS"],
-    github: "https://github.com/yourusername/task-manager",
-    live: "https://tasks.example.com",
+      "https://images.unsplash.com/photo-1621272081537-ff0bdfba38c6?auto=format&fit=crop&w=800&q=60",
+    frontend: ["React", "TailwindCSS", "Axios"],
+    backend: ["Node.js", "Express", "MongoDB"],
+    tools: ["JWT Authentication", "Nodemailer", "PDFKit", "Render Deployment"],
+    demo: "#",
+    code: "#",
   },
 ];
