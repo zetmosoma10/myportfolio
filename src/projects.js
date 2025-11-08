@@ -1,10 +1,13 @@
+import apartlyImg from "./assets/585shots_so.png";
+import kabantaskImg from "./assets/556shots_so.png";
+import movieImg from "./assets/333shots_so.png";
+
 export const projects = [
   {
     title: "Apartly",
     description:
       "A modern apartment management platform where landlords can list properties and tenants can explore available apartments with ease. Includes role-based access and an admin dashboard",
-    image:
-      "https://images.unsplash.com/photo-1607083206968-13611e5b3bb7?auto=format&fit=crop&w=800&q=60",
+    image: apartlyImg,
     frontend: [
       "React",
       "Typescript",
@@ -23,8 +26,7 @@ export const projects = [
     title: "Task Manager Dashboard",
     description:
       "A productivity app inspired by Kanban boards. Users can create boards, add tasks, and track progress visually with customizable columns and task statuses",
-    image:
-      "https://images.unsplash.com/photo-1603354350317-6f7aaa5911c5?auto=format&fit=crop&w=800&q=60",
+    image: kabantaskImg,
     frontend: [
       "React",
       "Typescript",
@@ -39,14 +41,13 @@ export const projects = [
     code: "https://github.com/zetmosoma10/kanbantask-client",
   },
   {
-    title: "Invoice Management App",
+    title: "Movie Explorer",
     description:
-      "A full-stack invoice management system that allows users to create, update, and track invoices. It includes real-time email notifications, status management (draft, pending, paid), and PDF generation.",
-    image:
-      "https://images.unsplash.com/photo-1621272081537-ff0bdfba38c6?auto=format&fit=crop&w=800&q=60",
-    frontend: ["React", "TailwindCSS", "Axios"],
-    backend: ["Node.js", "Express", "MongoDB"],
-    tools: ["JWT Authentication", "Nodemailer", "PDFKit", "Render Deployment"],
+      "A movie discovery app powered by TheMovieDB API. Explore trending movies, watch trailers, view actor details, and search or filter by genres.",
+    image: movieImg,
+    frontend: ["React", "Typescript", "TailwindCSS", "Axios", "React-query"],
+    backend: ["TheMovieDB API"],
+    tools: ["Trailer Player", "Search & Filter", "Actor Profiles"],
     demo: "#",
     code: "#",
   },
