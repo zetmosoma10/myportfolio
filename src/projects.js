@@ -48,7 +48,7 @@ export const projects = [
     frontend: ["React", "Typescript", "TailwindCSS", "Axios", "React-query"],
     backend: ["TheMovieDB API"],
     tools: ["Trailer Player", "Search & Filter", "Actor Profiles"],
-    demo: "#",
-    code: "#",
+    demo: "https://promovies.netlify.app/",
+    code: "https://github.com/zetmosoma10/promovies",
   },
 ];

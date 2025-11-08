@@ -13,7 +13,7 @@ const Hero = () => {
 
       {/* Heading */}
       <h1 className="mt-4 text-4xl font-bold text-transparent font-heading md:text-6xl bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400">
-        Full-stack Developer & Designer
+        Full-stack Web Developer
       </h1>
 
       {/* Subtitle */}
