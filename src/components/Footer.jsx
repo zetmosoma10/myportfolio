@@ -40,7 +40,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="font-sans text-sm text-gray-500">
-          © {new Date().getFullYear()} Zet.dev — All rights reserved.
+          © {new Date().getFullYear()} zetmosoma.dev — All rights reserved.
         </p>
       </div>
     </footer>
